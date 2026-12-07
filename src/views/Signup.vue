@@ -80,6 +80,9 @@ export default {
         });
         const data = await res.json();
 
+        console.log("Response status:", res.status);
+        console.log("Response data:", data);
+
         if (!res.ok) {
           this.serverError = data.error;
           return;
@@ -88,7 +91,8 @@ export default {
         localStorage.setItem("token", data.token);
         this.$router.push("/home");
       } catch (e) {
-        this.serverError = "Could not reach the server";
+          console.error("Fetch error:", e);
+          this.serverError = "Could not reach the server";
       }
     },
   },
