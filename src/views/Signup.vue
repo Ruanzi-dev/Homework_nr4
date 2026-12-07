@@ -3,7 +3,7 @@
     <form @submit.prevent="submit">
       <label class="headertext">Sign up</label>
       <label class="Description">
-        <input class="username" type="text" v-model="email" placeholder="Email"/>
+        <input class="username" type="email" v-model="email" placeholder="Email"/>
       </label>
       <label class="Insert">
         <input type="password" v-model="password"  placeholder="Password"/>
@@ -12,6 +12,7 @@
         <p>The password is not valid:</p>
         <p v-for="err in errors" :key="err">{{ err }}</p>
     </div> 
+      <p v-if="serverError" class="error">{{ serverError }}</p>
       <label class="Create">
         <button class="button2" type="submit">Sign up</button>
       </label>
@@ -24,7 +25,7 @@
 export default {
   name: 'SignUp',
    data() {
-    return {email: "", password: "", submitted:false};
+    return {email: "", password: "", submitted:false, serverError: ""};
   },
   computed: {
     errors (){
@@ -62,16 +63,37 @@ export default {
         return errors;
     },
 },
-  methods: {
-    submit(){
-        console.log("submit käivitus");
-        this.submitted = true;
-        if (this.errors.length > 0){
-            alert("This password is not correct: \n" + this.errors.join("\n"))
-        }else {
-            alert("This password is entered correctly");
-            this.$router.push("/home");
+ methods: {
+    async submit() {
+      this.submitted = true;
+      this.serverError = "";
+
+      if (this.errors.length > 0) {
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:3000/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: this.email, password: this.password }),
+        });
+        const data = await res.json();
+
+        console.log("Response status:", res.status);
+        console.log("Response data:", data);
+
+        if (!res.ok) {
+          this.serverError = data.error;
+          return;
         }
+
+        localStorage.setItem("token", data.token);
+        this.$router.push("/home");
+      } catch (e) {
+          console.error("Fetch error:", e);
+          this.serverError = "Could not reach the server";
+      }
     },
   },
 };
