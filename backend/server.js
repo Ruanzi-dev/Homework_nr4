@@ -1,11 +1,13 @@
 require('dotenv').config();
 
 const express = require('express');
+const cors = require('cors');
 const { pool, initializeDatabase } = require('./config/database');
 const postsRouter = require('./routes/posts');
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
 app.use('/api/posts', postsRouter);
 

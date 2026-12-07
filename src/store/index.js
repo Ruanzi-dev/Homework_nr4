@@ -4,42 +4,39 @@ export default createStore({
   state: {
     posts: [],
   },
+
   getters: {
     posts: (state) => state.posts,
+
     postById: (state) => (id) =>
-      state.posts.find((post) => post.postID === Number(id)),
+      state.posts.find((post) => post.id === Number(id)),
   },
+
   mutations: {
     setPosts(state, posts) {
-      state.posts = posts.map((post) => ({
-        ...post,
-        likeCount: Math.floor(Math.random() * 100),
-      }));
-    },
-
-    increaseLikes(state, postID) {
-      const post = state.posts.find((post) => post.postID === postID);
-
-      if (post) {
-        post.likeCount++;
-      }
-    },
-
-    resetLikes(state) {
-      state.posts.forEach((post) => {
-        post.likeCount = 0;
-      });
+      state.posts = posts;
     },
   },
+
   actions: {
     async fetchPosts({ commit }) {
-      const response = await fetch("/posts.json");
-      const json = await response.json();
+      console.log("Fetching posts...");
+
+      const response = await fetch("http://localhost:3000/api/posts");
+
+      console.log("Response status:", response.status);
+
       if (!response.ok) {
         throw new Error("HTTP error " + response.status);
       }
-      commit("setPosts", json);
+
+      const posts = await response.json();
+
+      console.log("Received posts:", posts);
+
+      commit("setPosts", posts);
     },
   },
+
   modules: {},
 });
