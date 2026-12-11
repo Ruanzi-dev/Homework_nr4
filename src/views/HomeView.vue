@@ -1,10 +1,7 @@
 <template>
   <main class="main">
-    <PostItem
-    v-for="post in posts"
-    :key="post.id"
-    :post-id="post.id"
-/>
+    <router-link to="/add-post" class="add-post-button"> Add Post </router-link>
+    <PostItem v-for="post in posts" :key="post.id" :post-id="post.id" />
 
     <div class="buttonContainer">
       <button class="resetLikesButton" @click="resetLikes">Reset likes</button>

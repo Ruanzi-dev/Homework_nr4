@@ -118,6 +118,11 @@ ul {
 .post-text {
   padding-bottom: 1rem;
   min-width: min(100% - 2rem, 35rem);
+  color: #222222;
+  font-size: 16px;
+  opacity: 1;
+  visibility: visible;
+  display: block;
 }
 
 .like-box {
@@ -160,6 +165,16 @@ ul {
   margin-bottom: 2rem;
   width: 4rem;
   display: block;
+}
+
+.add-post-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  margin-bottom: 20px;
 }
 
 /* ---------- Signup page ---------- */

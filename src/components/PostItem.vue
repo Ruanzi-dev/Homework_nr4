@@ -1,5 +1,6 @@
 <template>
   <article v-if="post && post.id != null" class="post">
+
     <router-link
       :to="{
         name: 'post',
@@ -24,7 +25,7 @@
     </router-link>
 
     <div class="like-box">
-      <button type="button" class="like-button" @click="increaseLikes">
+      <button type="button" class="like-button">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -58,10 +59,6 @@ export default {
     },
   },
 
-  methods: {
-    increaseLikes() {
-      this.$store.commit("increaseLikes", this.postId);
-    },
-  },
+  methods: {},
 };
 </script>
