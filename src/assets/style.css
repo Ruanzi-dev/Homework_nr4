@@ -281,6 +281,75 @@ input {
   .loginform {
     top: 25rem;
     height: 17rem;
-    width: 50%;
+    width: 25%;
   }
+}
+.button2 {
+  width: auto;
+  padding: 6px 20px;
+  display: flex;
+  justify-content: center;
+  background-color: blue;
+  color: white;
+  font-size: 20px;
+  border: solid black;
+  cursor: pointer;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 5%;
+}
+
+.or {
+  color: white;
+}
+.user-info {
+  color: white;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.contactform {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+  width: 25rem;
+  max-width: 90%;
+  margin: 3rem auto;
+  padding: 2rem;
+  background-color: gray;
+  color: white;
+  border-radius: 3rem;
+}
+
+.contactform a {
+  margin-left: 0;
+  color: white;
+  text-decoration: underline;
+}
+
+.field {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  margin: 5%;
+  color: white;
+}
+
+.field textarea {
+  width: 14rem;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.button2:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

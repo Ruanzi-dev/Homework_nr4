@@ -2,16 +2,32 @@ import { createRouter, createWebHashHistory } from "vue-router";
 import SignUp from "../views/Signup.vue";
 import HomeView from "../views/HomeView.vue";
 import PostView from "@/views/PostView.vue";
+import LoginView from "@/views/LoginView.vue";
+import ContactsView from "@/views/ContactsView.vue";
+
 const routes = [
+  {
+    path: "/contacts",
+    name: "contacts",
+    component: ContactsView
+  },
   {
     path: "/",
     redirect: "/signup",
+  },
+  {
+    path: "/login",
+    name: "/login",
+    component: LoginView
   },
 
   {
     path: "/home",
     name: "homeview",
     component: HomeView,
+    meta: { requiresAuth: true },
+
+    
   },
   {
     path: "/signup",
@@ -25,6 +41,7 @@ const routes = [
     path: "/posts/:id",
     name: "post",
     component: PostView,
+    meta: { requiresAuth: true },
   },
   {
     path: "/add-post",
@@ -37,6 +54,11 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
+});
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !localStorage.getItem("token")) {
+    return "/login";
+  }
 });
 
 export default router;

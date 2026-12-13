@@ -12,6 +12,7 @@
         <p>The password is not valid:</p>
         <p v-for="err in errors" :key="err">{{ err }}</p>
     </div> 
+    <p>Already registered? <router-link to="/login">Login</router-link></p>
       <p v-if="serverError" class="error">{{ serverError }}</p>
       <label class="Create">
         <button class="button2" type="submit">Sign up</button>
